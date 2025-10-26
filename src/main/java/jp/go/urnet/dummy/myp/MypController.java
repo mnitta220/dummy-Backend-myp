@@ -1,6 +1,6 @@
 package jp.go.urnet.dummy.myp;
 
-import jp.go.urnet.dummy.common.service.DummyService;
+import jp.go.urnet.dummy.common.service.NexusService;
 import jp.go.urnet.dummy.common.util.DateUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class MypController {
 
     @Autowired
-    private DummyService dummyService;
+    private NexusService nexusService;
 
     /**
      * MYPシステムのメインページを表示する
@@ -27,7 +27,9 @@ public class MypController {
     public String index(Model model) {
         model.addAttribute("title", "dummy-Backend-myp");
         model.addAttribute("systemDate", DateUtil.getSystemDate());
-        model.addAttribute("targetEnv", dummyService.getTargetEnv());
+        model.addAttribute("nexusEnv", nexusService.getNexusEnv());
+        model.addAttribute("isCrm", nexusService.isCrm());
+        model.addAttribute("isMyp", nexusService.isMyp());
         return "index";
     }
 }
